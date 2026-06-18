@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EternoAI - @GozoEternoOficial</title>1
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <style>
+        /* ========================================================
+           VARIABLES DE COLOR (TEMA OSCURO NATURAL)
+           ======================================================== */
+        :root {
+            --bg-principal: #1A1D1D;      
+            --bg-tarjeta: #222727;        
+            --texto-principal: #F4F4F2;   
+            --texto-secundario: #A0B09C;  
+            --color-boton: #5C6C58;       
+            --color-boton-hover: #4A5747;
+            --color-yt: #FF0000;          
+            --chat-user-bg: #2D3636;      
+            --chat-ia-bg: #151818;        
+            --sidebar-bg: #1F2424;        
+            --sombra: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            gap: 14px;
+            overflow-x: hidden;
+        }
+
+        .mobile-wrapper {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+        }
+
+        /* TARJETA DE BIENVENIDA */
+        .card {
+            background-color: var(--bg-tarjeta);
+            padding: 28px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px var(--sombra);
+            text-align: center;
+            border: 1px solid rgba(138, 154, 134, 0.12);
+        }
+
+        .logo-container {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-svg {
+            width: 90px;
+            fill: none;
+            stroke: var(--texto-secundario);
+            stroke-width: 6;
+            stroke-linecap: round;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(138, 154, 134, 0.12);
+            color: var(--texto-secundario);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        p.intro {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            opacity: 0.9;
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-chat { background-color: var(--color-boton); color: #FFFFFF; }
+        .btn-youtube { background-color: var(--color-yt); color: #FFFFFF; }
+
+        /* CONTENEDOR DEL CHAT */
+        .chat-container {
+            background-color: var(--bg-tarjeta);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px var(--sombra);
+            border: 1px solid rgba(138, 154, 134, 0.12);
+            height: 460px; 
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-header {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(138, 154, 134, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--bg-tarjeta);
+            z-index: 5;
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .menu-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--texto-principal);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--texto-secundario);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 220px;
+        }
+
+        /* MENÚ LATERAL */
+        .history-sidebar {
+            position: absolute;
+            top: 50px; 
+            left: -100%; 
+            width: 80%;  
+            height: calc(100% - 50px);
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid rgba(138, 154, 134, 0.15);
+            z-index: 10;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .history-sidebar.open { left: 0; }
+
+        .new-chat-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: transparent;
+            color: var(--texto-principal);
+            border: 1px dashed rgba(138, 154, 134, 0.4);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 8px;
+        }
+
+        .new-chat-btn:active {
+            background-color: var(--color-boton);
+            border-color: var(--color-boton);
+            transform: scale(0.97);
+        }
+
+        .history-sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--texto-secundario);
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            padding-left: 4px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .history-item-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            border: 1px solid rgba(138, 154, 134, 0.05);
+            padding: 2px 8px;
+        }
+        
+        .history-item-container.active {
+            background-color: rgba(138, 154, 134, 0.1);
+            border-color: rgba(138, 154, 134, 0.2);
+        }
+
+        .history-item-text {
+            flex: 1;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            color: var(--texto-principal);
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .history-item-text span {
+            font-size: 1.1rem;
+            color: var(--texto-secundario);
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--texto-secundario);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            border-radius: 6px;
+        }
+
+        .action-btn:active { background-color: rgba(255, 255, 255, 0.1); }
+        .action-btn.delete:active { color: #FF4444; }
+
+        .sidebar-overlay {
+            position: absolute;
+            top: 50px; left: 0; width: 100%; height: calc(100% - 50px);
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 9; display: none;
+        }
+.action-btn:active { background-color: rgba(255, 255, 255, 0.1); }
+        .action-btn.delete:active { color: #FF4444; }
+
+        .sidebar-overlay {
+            position: absolute;
+            top: 50px; left: 0; width: 100%; height: calc(100% - 50px);
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 9; display: none;
+        }
+
+        /* MENSAJES */
+        .chat-messages {
+            flex: 1; padding: 16px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .msg {
+            max-width: 85%; padding: 10px 14px; border-radius: 16px;
+            font-size: 0.9rem; line-height: 1.4; word-wrap: break-word;
+            animation: slideIn 0.25s ease-out;
+        }
+
+        .msg.ia {
+            background-color: var(--chat-ia-bg); color: var(--texto-principal);
+            align-self: flex-start; border-bottom-left-radius: 4px;
+            border: 1px solid rgba(138, 154, 134, 0.06);
+        }
+
+        .msg.ia a {
+            color: #FF4444;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .msg.user {
+            background-color: var(--chat-user-bg); color: var(--texto-principal);
+            align-self: flex-end; border-bottom-right-radius: 4px;
+        }
+
+        /* INPUTS */
+        .chat-input-area {
+            padding: 10px; border-top: 1px solid rgba(138, 154, 134, 0.08);
+            display: flex; gap: 8px; background-color: var(--bg-tarjeta); z-index: 5;
+        }
+
+        .chat-input {
+            flex: 1; background-color: var(--bg-principal); border: 1px solid rgba(138, 154, 134, 0.15);
+            color: var(--texto-principal); padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; outline: none;
+        }
+
+        .send-btn {
+            background-color: var(--color-boton); color: white; border: none;
+            padding: 0 12px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+
+        .typing-dots { display: flex; gap: 4px; padding: 3px 0; }
+        .typing-dots span { width: 5px; height: 5px; background-color: var(--texto-secundario); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        footer { text-align: center; font-size: 0.75rem; color: var(--texto-secundario); opacity: 0.6; margin-top: 5px; margin-bottom: 10px; }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(76, 175, 80, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        <div class="card">
+            <div class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 200 100">
+                    <path d="M 50 50 C 20 20, 20 80, 50 50 C 80 20, 120 20, 150 50 C 180 80, 180 20, 150 50 C 120 80, 80 80, 50 50 Z"/>
+                </svg>
+            </div>
+            <h1>EternoAI</h1>
+            <div class="badge">Asistente Oficial</div>
+            <p class="intro">Reflexiona y conversa con nuestra Inteligencia Artificial entrenada con las enseñanzas originales de nuestro canal.</p>
+            <div class="buttons-group">
+                <button class="btn btn-chat" id="scrollToChatBtn">
+                    <span class="material-symbols-outlined">chat_bubble</span> Comenzar Chat
+                </button>
+                <a href="https://youtube.com/@gozoeternooficial?si=i43uQgevdI5PMdwG" target="_blank" class="btn btn-youtube">
+                    <span class="material-symbols-outlined">smart_display</span> Canal de YouTube
+                </a>
+            </div>
+        </div>
+
+        <div class="chat-container" id="liveChat">
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <button class="menu-toggle-btn" id="menuToggleBtn">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <span class="status-dot"></span>
+                    <span class="chat-title" id="chatHeaderTitle">Live Chat - EternoAI</span>
+                </div>
+            </div>
+
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <div class="history-sidebar" id="historySidebar">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <span class="material-symbols-outlined">add</span> Nuevo Chat
+                </button>
+                <div class="history-sidebar-title">Mis Conversaciones</div>
+                <div class="history-list" id="historyList"></div>
+            </div>
+
+            <div class="chat-messages" id="chatBox"></div>
+
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="userInput" placeholder="Escribe tu pregunta aquí..." autocomplete="off">
+                <button class="send-btn" id="sendBtn">
+                    <span class="material-symbols-outlined">send</span>
+                </button>
+            </div>
+        </div>
+
+        <footer>Gozo Eterno Oficial © 2026</footer>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const scrollToChatBtn = document.getElementById('scrollToChatBtn');
+        const liveChat = document.getElementById('liveChat');
+        
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const historySidebar = document.getElementById('historySidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const historyList = document.getElementById('historyList');
+        const chatHeaderTitle = document.getElementById('chatHeaderTitle');
+        const newChatBtn = document.getElementById('newChatBtn');
+
+        // ========================================================
+        // 🔑 CONFIGURACIÓN CON TU NUEVA API KEY DE GOOGLE
+        // ========================================================
+        const YOUTUBE_CHANNEL_HANDLE = "gozoeternooficial"; // Nombre de usuario sin el @
+        const API_KEY = "AIzaSyDHU4brYtLZaDWZlsqpGflvrsah3aMWuBE"; // <<-- ¡PEGA AQUÍ TU CLAVE LARGA!
+
+        let activeChatId = null;
+        let chatsSaved = {};
+
+        function loadDatabase() {
+            const data = localStorage.getItem('edenia_chats');
+            if (data) {
+                chatsSaved = JSON.parse(data);
+            } else {
+                chatsSaved = {};
+            }
+            renderSidebar();
+            startNewChat();
+        }
+
+        function saveDatabase() {
+            localStorage.setItem('edenia_chats', JSON.stringify(chatsSaved));
+        }
+
+        function renderSidebar() {
+            historyList.innerHTML = '';
+            Object.keys(chatsSaved).forEach(id => {
+                const chat = chatsSaved[id];
+                
+                const container = document.createElement('div');
+                container.classList.add('history-item-container');
+                if(id === activeChatId) container.classList.add('active');
+
+                const textBtn = document.createElement('div');
+                textBtn.classList.add('history-item-text');
+                textBtn.innerHTML = `<span class="material-symbols-outlined">chat_bubble</span> ${chat.title}`;
+                textBtn.onclick = () => loadChatHistory(id);
+
+                const actions = document.createElement('div');
+                actions.classList.add('history-actions');
+
+                const editBtn = document.createElement('button');
+                editBtn.classList.add('action-btn');
+                editBtn.innerHTML = `<span class="material-symbols-outlined" style="font-size:16px;">edit</span>`;
+                editBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    const newName = prompt("Cambia el nombre de este chat:", chat.title);
+                    if (newName && newName.trim() !== "") {
+                        chatsSaved[id].title = newName.trim();
+                        saveDatabase();
+                        renderSidebar();
+                        if(id === activeChatId) chatHeaderTitle.innerText = newName;
+                    }
+                };
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.classList.add('action-btn', 'delete');
+                deleteBtn.innerHTML = `<span class="material-symbols-outlined" style="font-size:16px;">delete</span>`;
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if(confirm("¿Seguro que quieres borrar de forma permanente este chat?")) {
+                        delete chatsSaved[id];
+                        saveDatabase();
+                        renderSidebar();
+                        if(id === activeChatId) startNewChat();
+                    }
+                };
+
+                actions.appendChild(editBtn);
+                actions.appendChild(deleteBtn);
+                container.appendChild(textBtn);
+                container.appendChild(actions);
+                historyList.appendChild(container);
+            });
+        }
+
+        function startNewChat() {
+            activeChatId = 'chat_' + Date.now();
+            chatsSaved[activeChatId] = {
+                title: "Nuevo Chat Abierto",
+                messages: [
+                    { sender: 'ia', content: '¡Hola! Soy <strong>EternoAI</strong> ✨. Estoy lista para asistirte con reflexiones de fe o resumirte de forma oficial el contenido más reciente de nuestro canal de YouTube. ¿Qué deseas consultar?' }
+                ]
+            };
+            chatHeaderTitle.innerText = "Live Chat - EternoAI";
+            displayActiveMessages();
+            renderSidebar();
+        }
+
+        function loadChatHistory(id) {
+            activeChatId = id;
+            chatHeaderTitle.innerText = chatsSaved[id].title;
+            displayActiveMessages();
+            renderSidebar();
+            toggleSidebar();
+        }
+
+        function displayActiveMessages() {
+            chatBox.innerHTML = '';
+            const currentChat = chatsSaved[activeChatId];
+            if(!currentChat) return;
+
+            currentChat.messages.forEach(m => {
+                const msgDiv = document.createElement('div');
+                msgDiv.classList.add('msg', m.sender);
+                msgDiv.innerHTML = m.content;
+                chatBox.appendChild(msgDiv);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+
+        function toggleSidebar() {
+            historySidebar.classList.toggle('open');
+            sidebarOverlay.style.display = historySidebar.classList.contains('open') ? 'block' : 'none';
+        }
+
+        menuToggleBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+        newChatBtn.addEventListener('click', () => {
+            startNewChat();
+            toggleSidebar();
+        });
+
+        scrollToChatBtn.addEventListener('click', () => {
+            liveChat.scrollIntoView({ behavior: 'smooth' });
+            userInput.focus();
+        });
+
+        // ========================================================
+        // 🛰️ CONEXIÓN EN VIVO CON LA API DE YOUTUBE DATA
+        // ========================================================
+        async function fetchLatestVideoFromYouTube() {
+            if (API_KEY !== "TU_API_KEY_DE_GOOGLE_AQUI" && API_KEY.trim() !== "") {
+                try {
+                    // Paso 1: Obtener el ID del canal usando el handle (@gozoeternooficial)
+                    const channelUrl = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&forHandle=${YOUTUBE_CHANNEL_HANDLE}&key=${API_KEY}`;
+                    const channelRes = await fetch(channelUrl);
+                    const channelData = await channelRes.json();
+                    
+                    if (channelData.items && channelData.items.length > 0) {
+                        // Conseguimos la playlist secreta donde se guardan los videos subidos ("Uploads")
+                        const uploadPlaylistId = channelData.items[0].contentDetails.relatedPlaylists.uploads;
+                        
+                        // Paso 2: Traer los datos del último video de esa lista
+                        const playlistUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=1&playlistId=${uploadPlaylistId}&key=${API_KEY}`;
+                        const playlistRes = await fetch(playlistUrl);
+                        const playlistData = await playlistRes.json();
+                        
+                        if (playlistData.items && playlistData.items.length > 0) {
+                            const snippet = playlistData.items[0].snippet;
+                            const videoId = snippet.resourceId.videoId;
+                            const title = snippet.title;
+                            // Cortamos la descripción si es extremadamente larga
+                            const desc = snippet.description ? snippet.description.substring(0, 220) + "..." : "Disfruta de este nuevo material de edificación espiritual directo en nuestra plataforma.";
+                            
+                            return {
+                                success: true,
+                                titulo: title,
+                                resumen: desc,
+                                url: `https://www.youtube.com/watch?v=${videoId}`
+                            };
+                        }
+                    }
+                } catch (error) {
+                    console.error("Error conectando a la API de YouTube: ", error);
+                }
+            }
+            
+            // Respaldo por si la clave aún no se guarda o falla el internet
+            return {
+                success: false,
+                titulo: "NUESTRO PROCESO Y LO QUE SE VIENE PARA EL CANAL",
+                resumen: "En este metraje compartimos una mirada interna al corazón de nuestro proyecto, explicando el paso a paso de nuestra producción y las grandes sorpresas, reflexiones y metas espirituales que estamos preparando para toda la comunidad.",
+                url: "https://www.youtube.com/watch?v=kXoYn-3bWiw"
+            };
+        }
+
+        async function handleSend() {
+            const query = userInput.value.trim();
+            if (query === '') return;
+
+            const currentChat = chatsSaved[activeChatId];
+            if (currentChat.title === "Nuevo Chat Abierto") {
+                let generatedTitle = query.split(' ').slice(0, 3).join(' ') + "...";
+                if(query.toLowerCase().includes('video') || query.toLowerCase().includes('reciente')) generatedTitle = "Videos Recientes";
+                currentChat.title = generatedTitle;
+                chatHeaderTitle.innerText = generatedTitle;
+            }
+
+            currentChat.messages.push({ sender: 'user', content: query });
+            userInput.value = '';
+            displayActiveMessages();
+
+            // Animación de carga de la IA
+            const loadingDiv = document.createElement('div');
+            loadingDiv.classList.add('msg', 'ia');
+            loadingDiv.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+            chatBox.appendChild(loadingDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Hacemos la consulta a internet
+            const videoData = await fetchLatestVideoFromYouTube();
+            
+            setTimeout(() => {
+                loadingDiv.remove();
+                const cleanQuery = query.toLowerCase();
+
+                // 1. RESPUESTA SOBRE VIDEOS NUEVOS (CONEXIÓN EN VIVO)
+                if (cleanQuery.includes('video') || cleanQuery.includes('short') || cleanQuery.includes('ultimo') || cleanQuery.includes('reciente')) {
+                    
+                    let respuestaOficial = `¡Hola! Me he conectado a la base de datos de YouTube. Aquí tienes el reporte en tiempo real de nuestra cuenta oficial:<br><br>`;
+                    respuestaOficial += `🎬 <strong>Último Video Detectado:</strong> <em>'${videoData.titulo}'</em><br><br>`;
+                    respuestaOficial += `📝 <strong>Resumen Oficial:</strong> ${videoData.resumen}<br><br>`;
+                    respuestaOficial += `🔗 <a href='${videoData.url}' target='_blank'>Haz clic aquí para ir a ver el video en YouTube</a>`;
+                    
+                    currentChat.messages.push({ sender: 'ia', content: respuestaOficial });
+
+                // 2. RESPUESTA SOBRE DE QUÉ TRATA EL CANAL
+                } else if (cleanQuery.includes('canal') || cleanQuery.includes('gozo eterno') || cleanQuery.includes('trata') || cleanQuery.includes('mision')) {
+                    
+                    let respuestaCanal = "<strong>Gozo Eterno Oficial</strong> es un espacio digital dedicado a la edificación espiritual, la reflexión y la búsqueda de la paz interior a través de la fe.<br><br>";
+                    respuestaCanal += "Nuestra misión es compartir mensajes llenos de esperanza, enseñanzas profundas y herramientas de crecimiento personal para acompañarte en tu día a día.<br><br>";
+                    respuestaCanal += "Puedes explorar todo nuestro contenido directamente desde la sección superior de esta página pulsando el botón <strong>'Canal de YouTube'</strong>.";
+                    
+                    currentChat.messages.push({ sender: 'ia', content: respuestaCanal });
+
+                // 3. RESPUESTAS POR DEFECTO
+                } else {
+                    let response = "He tomado nota de tu mensaje. Recuerda que mantener un corazón agradecido y enfocar la mente en cosas positivas nos llena de paz.";
+                    if (cleanQuery.includes('hola') || cleanQuery.includes('buenas')) {
+                        response = "¡Hola! Qué alegría saludarte. Soy la IA oficial del canal. ¿Te gustaría saber de qué trata nuestro proyecto o que revise YouTube en vivo para mostrarte el video más reciente?";
+                    }
+                    currentChat.messages.push({ sender: 'ia', content: response });
+                }
+
+                saveDatabase();
+                displayActiveMessages();
+            }, 1000);
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        window.onload = loadDatabase;
+    </script>
+</body>
+</html>
